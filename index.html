@@ -107,8 +107,8 @@ ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
 li{padding-left:18px;position:relative}
 li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sand)}
 footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
-.social{display:flex;gap:12px;margin-top:14px}.social a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center}.social a:hover{background:var(--ink);color:var(--bg)}.social svg{width:22px;height:22px}
-footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);margin:0 0 6px}
+.social{display:flex;gap:14px;margin:0 0 16px}.social a{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center}.social a:hover{background:var(--ink);color:var(--bg)}.social svg{width:27px;height:27px}
+footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);margin:0 0 6px}
 .demo{display:inline-block;font-size:13px;background:var(--card);border-radius:999px;padding:4px 12px;margin-top:14px}
 @media(max-width:380px){.board{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px}.cell{padding:0 9px}.cell .s{display:none}.btn{padding:0 14px}}
 @media(prefers-reduced-motion:no-preference){.cell{transition:background .15s,border-color .15s}}
@@ -164,12 +164,12 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
   </section>
 
   <footer>
-    <p class="tag">Your neighborhood space made for play.</p>
     <nav class="social" aria-label="ติดตาม PLAYROOM">
       <a href="https://www.instagram.com/playroompickleball.nk/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://www.facebook.com/Playroompickleball.nk" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.2V4.8h-2.6C10.9 4.8 10 6.5 10 8.7V11H7.8v3.1H10V21h3.2v-6.9h2.5l.5-3.1h-3V9.1c0-.7.3-1.1.8-1.1z"/></svg></a>
       <a href="https://www.tiktok.com/@playroom.mini.pickleball" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 3c.3 2.3 1.7 3.8 4 4.1v3.1c-1.5 0-2.9-.5-4-1.3v6.2a6.1 6.1 0 1 1-6.1-6.1h.5v3.2h-.5a2.9 2.9 0 1 0 2.9 2.9V3h3.2z"/></svg></a>
     </nav>
+    <p class="tag">Your neighborhood space made for play.</p>
   </footer>
 </div>
 
