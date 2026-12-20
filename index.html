@@ -112,7 +112,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
   <header>
     <img class="logo" src="logo.png" width="280" height="77" alt="PLAYROOM Mini Pickleball Club">
     <img class="sticker" src="sticker.png" width="104" height="104" alt="" aria-hidden="true">
-    <h1>Court <em>Availability</em></h1>
+    <h1>COURT <em>Availability</em></h1>
     <p class="lead th">เลือกวันและเวลาที่ว่าง แล้วส่งคำขอจองทาง LINE ได้เลย</p>
     <div class="sobanner" id="sobanner" hidden>
       <span class="sb1">Soft Opening</span>
@@ -259,7 +259,7 @@ function stepper(key, label, val, min, max) {
 function renderBar() {
   const { day, soft, groups, total } = selection();
   if (!groups.length) {
-    $('#bar').innerHTML = `<div class="sum">แตะช่องที่ว่างเพื่อเลือกเวลา<br>เลือกได้หลายชั่วโมง</div><a class="btn ghost" href="https://line.me/R/ti/p/${lineEnc}">แชทกับเรา</a>`;
+    $('#bar').innerHTML = `<div class="sum">แตะช่องที่ว่างเพื่อเลือกเวลา<br><b>เลือกได้หลายชั่วโมง</b></div><a class="btn ghost" href="https://line.me/R/ti/p/${lineEnc}">แชทกับเรา</a>`;
     return;
   }
   const S = CONFIG.SOFT;
