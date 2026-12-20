@@ -24,7 +24,24 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Henderson Sans','Instrument Sans','FC Vision','Anuphan',system-ui,sans-serif;overflow-x:clip}
 .th{font-family:'FC Vision','Anuphan','Henderson Sans','Instrument Sans',sans-serif}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
-header{padding:32px 0 8px}
+header{padding:28px 0 8px;position:relative}
+.logo{display:block;width:min(240px,62vw);height:auto}
+.sticker{position:absolute;top:14px;right:-6px;width:clamp(78px,22vw,104px);height:auto;filter:drop-shadow(0 4px 10px rgba(30,30,30,.18))}
+@media(prefers-reduced-motion:no-preference){.sticker{animation:spin 28s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sobanner{position:relative;display:grid;gap:2px;margin:20px 0 4px;padding:18px 22px 18px 26px;background:var(--orange);color:var(--steady);border-radius:18px;transform:rotate(-1.5deg);
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.sb1{font-weight:700;font-size:clamp(30px,8.5vw,44px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.sb2{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.1}
+.sb3{font-size:14px;text-wrap:balance;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
+.courts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.ccard{position:relative;border-radius:18px;padding:16px 14px 14px;color:var(--steady)}
+.ccard.flow{background:var(--blue)}.ccard.sunset{background:var(--orange)}
+.ccard b{display:block;font-size:18px;line-height:1.2;font-family:'Henderson Sans','Instrument Sans',sans-serif}
+.ccard small{font-size:13px}.ccard p{margin:8px 0 0;font-size:14px;line-height:1.45}
+.tag2{position:absolute;top:-10px;right:12px;background:var(--steady);color:var(--sandl);font-family:'Fraunces',serif;font-style:italic;font-size:14px;padding:3px 12px;border-radius:999px;transform:rotate(4deg)}
+@media(max-width:380px){.courts{grid-template-columns:1fr}}
 .brand{font-weight:700;font-size:14px;letter-spacing:.02em}
 h1{font-weight:700;font-size:clamp(36px,9vw,52px);line-height:1;margin:18px 0 10px;text-wrap:balance}
 h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(--orange)}
@@ -48,6 +65,9 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 .time{font-size:15px;font-weight:600;padding-top:14px;white-space:nowrap}
 .time small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.2}
 .cell{min-height:56px;border:1.5px solid transparent;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;text-align:left}
+.cell{-webkit-mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.cell[data-id] .s{border-left:1.5px dashed var(--line);padding-left:10px;align-self:stretch;display:flex;align-items:center}
+.cell.sel .s{border-left-color:rgba(30,30,30,.4)}
 .cell .p{font-weight:600;white-space:nowrap}
 .cell .s{font-size:13px;color:var(--muted);white-space:nowrap}
 .cell.flow:hover:not(:disabled){border-color:var(--blue)}.cell.sunset:hover:not(:disabled){border-color:var(--orange)}
@@ -75,7 +95,7 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.n{text-align:right;font-weight:600;white-space:nowrap}
-th{font-weight:600}.nw{white-space:nowrap}thead th+th{text-align:right}th small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.3}
+th{font-weight:600}.nw{white-space:nowrap}thead th+th,td.n{text-align:center}th small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.3}
 .cap{font-size:13px;color:var(--muted);margin:8px 0 0}
 ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
 li{padding-left:18px;position:relative}
@@ -90,9 +110,15 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">PLAYROOM Mini Pickleball Club</div>
+    <img class="logo" src="logo.png" width="280" height="77" alt="PLAYROOM Mini Pickleball Club">
+    <img class="sticker" src="sticker.png" width="104" height="104" alt="" aria-hidden="true">
     <h1>Court <em>Availability</em></h1>
     <p class="lead th">เลือกวันและเวลาที่ว่าง แล้วส่งคำขอจองทาง LINE ได้เลย</p>
+    <div class="sobanner" id="sobanner" hidden>
+      <span class="sb1">Soft Opening</span>
+      <span class="sb2">22-26 Dec</span>
+      <span class="sb3 th">ชั่วโมงแรกไม่เสียค่าสนาม สำหรับกลุ่ม 4 คนขึ้นไป</span>
+    </div>
     <span class="demo th" id="demo" hidden>ข้อมูลตัวอย่าง ยังไม่ได้เชื่อม Google Sheet</span>
   </header>
 
@@ -110,16 +136,21 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
   <section class="info th">
     <h3>Good to know</h3>
     <table>
-      <thead><tr><th>สนาม</th><th class="nw">Happy Hour<small>จ.-ศ.<br>11:00-17:00</small></th><th>Peak<small>17:00 เป็นต้นไป, ส.-อา. และวันหยุดนักขัตฤกษ์ทั้งวัน</small></th></tr></thead>
+      <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
+      <thead><tr><th>Court</th><th><span class="nw">Happy Hour</span><small>จ.-ศ.<br><span class="nw">11:00-17:00</span></small></th><th><span class="nw">Peak Hour</span><small><span class="nw">17:00 เป็นต้นไป</span><br><span class="nw">ส.-อา. และวันหยุด</span><br><span class="nw">นักขัตฤกษ์ทั้งวัน</span></small></th></tr></thead>
       <tbody id="rates"></tbody>
     </table>
     <p class="cap">ราคาต่อชั่วโมงต่อสนาม (บาท) จองข้ามช่วงเวลาคิดตามแต่ละชั่วโมง</p>
+    <div class="courts">
+      <div class="ccard flow"><span class="tag2">Smaller</span><b>Flow Court</b><small>สนามฟ้า</small><p>สนามขนาดกระชับ เหมาะสำหรับคนอยากเล่นชิลๆ ไม่ต้องวิ่งเยอะ เล่น 2 คน หรือ 4 คน ก็ได้</p></div>
+      <div class="ccard sunset"><span class="tag2">Bigger</span><b>Sunset Court</b><small>สนามส้ม</small><p>สนามใหญ่กว่า มันส์กว่า เหมาะกับเล่น 4 คน มีพื้นที่ให้ลุยเยอะ</p></div>
+    </div>
     <ul>
       <li>ช่องเวลาเป็นของคุณเมื่อโอนเงินเรียบร้อย ใครโอนก่อนได้ก่อน</li>
       <li>เช่าไม้ 50 บาทต่อไม้ ต่อการจอง</li>
       <li>มีลูกให้ ไม่คิดเพิ่ม</li>
       <li>เวลาเปิด 11:00-22:00</li>
-      <li>Soft Opening 22-26 ธ.ค. ชั่วโมงแรกไม่เสียค่าสนาม สำหรับกลุ่ม 4 คนขึ้นไป มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</li>
+      <li id="soli">Soft Opening 22-26 ธ.ค. ชั่วโมงแรกไม่เสียค่าสนาม สำหรับกลุ่ม 4 คนขึ้นไป มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</li>
     </ul>
   </section>
 
@@ -166,6 +197,7 @@ const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new S
 const hours = Array.from({ length: CONFIG.CLOSE - CONFIG.OPEN }, (_, i) => CONFIG.OPEN + i);
 
 const isSoft = day => day.key >= CONFIG.SOFT.from && day.key <= CONFIG.SOFT.to;
+const softLive = () => state.days[0].key <= CONFIG.SOFT.to; // หลังวันที่ 26 ป้ายและข้อความ Soft Opening หายเอง
 const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
 const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
 const isPast = (day, h) => { if (day.i !== 0) return false; const n = bkkNow(); return h <= n.h; };
@@ -183,7 +215,7 @@ function renderDays() {
 function renderBoard() {
   const day = state.days[state.dayIdx];
   $('#dtitle').textContent = `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]}`;
-  $('#dprice').textContent = isAllPeak(day) ? (state.holidays.has(day.key) && day.dow > 0 && day.dow < 6 ? 'วันหยุดนักขัตฤกษ์ ราคา Peak ทั้งวัน' : 'ราคา Peak ทั้งวัน') : 'Happy Hour ถึง 17:00 แล้วเป็นราคา Peak';
+  $('#dprice').textContent = isAllPeak(day) ? (state.holidays.has(day.key) && day.dow > 0 && day.dow < 6 ? 'วันหยุดนักขัตฤกษ์ ราคา Peak Hour ทั้งวัน' : 'ราคา Peak Hour ทั้งวัน') : 'Happy Hour ถึง 17:00 แล้วเป็น Peak Hour';
   $('#soft').hidden = !isSoft(day);
   const head = `<div></div>` + CONFIG.COURTS.map(c => `<div class="chead" style="background:${c.color}"><b>${c.en}</b><span>${c.th}</span></div>`).join('');
   const rows = hours.map(h => `<div class="time">${pad(h)}:00<small>- ${pad(h + 1)}:00</small></div>` + CONFIG.COURTS.map(c => {
@@ -249,7 +281,7 @@ function renderStatus() {
   $('#status').textContent = state.demo ? 'ตัวอย่างการแสดงผล' : state.err ? 'อัปเดตไม่สำเร็จ ลองรีเฟรชอีกครั้ง' : state.updated ? `อัปเดตล่าสุด ${pad(state.updated.getHours())}:${pad(state.updated.getMinutes())} น.` : 'กำลังโหลด';
 }
 
-function render() { renderDays(); renderBoard(); renderBar(); renderStatus(); }
+function render() { $('#sobanner').hidden = !softLive(); $('#soli').hidden = !softLive(); renderDays(); renderBoard(); renderBar(); renderStatus(); }
 
 function demoData() {
   const hash = s => { let x = 7; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 9973; return x; };
@@ -303,7 +335,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 setInterval(load, CONFIG.REFRESH_MS);
 
 $('#lineid').textContent = CONFIG.LINE_ID;
-$('#rates').innerHTML = CONFIG.COURTS.map(c => `<tr><td class="nw">${c.th}<br><small>${c.en}</small></td><td class="n">${c.happy}</td><td class="n">${c.peak}</td></tr>`).join('');
+$('#rates').innerHTML = CONFIG.COURTS.map(c => `<tr><td class="nw">${c.en}<br><small>${c.th}</small></td><td class="n">${c.happy}</td><td class="n">${c.peak}</td></tr>`).join('');
 render();
 load();
 }
