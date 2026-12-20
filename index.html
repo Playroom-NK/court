@@ -57,6 +57,12 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 .cell.past{cursor:default;opacity:.38}
 .status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;font-size:13px;color:var(--muted)}
 .status button{font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.day{position:relative}.sdot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.soft{display:grid;gap:2px;background:var(--card);border-left:4px solid var(--orange);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14px}
+.soft b{font-size:16px;font-family:'Henderson Sans','Instrument Sans',sans-serif}
+.barin{flex-wrap:wrap}.steps{flex-basis:100%;display:flex;gap:18px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.step{display:flex;align-items:center;gap:8px;font-size:14px}.step b{min-width:22px;text-align:center;font-size:16px}
+.step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}.step button:disabled{opacity:.3;cursor:default}
 .bar{position:sticky;bottom:0;z-index:5;margin-top:24px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 18px)}
 .barin{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:12px 12px 12px 18px}
 .sum{flex:1;font-size:14px;line-height:1.4}
@@ -94,6 +100,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
 
   <section>
     <div class="dayinfo"><h2 class="th" id="dtitle"></h2><p class="th" id="dprice"></p></div>
+    <div class="soft th" id="soft" hidden><b>Soft Opening</b><span>ชั่วโมงแรกไม่เสียค่าสนาม สำหรับกลุ่ม 4 คนขึ้นไป</span><span>เช่าไม้ 50 บาทต่อไม้ · มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</span><span>เล่นต่อจากชั่วโมงแรก คิดค่าสนามตามปกติ</span></div>
     <div class="board th" id="board"></div>
     <div class="status th"><span id="status"></span><button id="refresh" type="button">รีเฟรช</button></div>
   </section>
@@ -112,6 +119,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
       <li>เช่าไม้ 50 บาทต่อไม้ ต่อการจอง</li>
       <li>มีลูกให้ ไม่คิดเพิ่ม</li>
       <li>เวลาเปิด 11:00-22:00</li>
+      <li>Soft Opening 22-26 ธ.ค. ชั่วโมงแรกไม่เสียค่าสนาม สำหรับกลุ่ม 4 คนขึ้นไป มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</li>
     </ul>
   </section>
 
@@ -128,6 +136,7 @@ const CONFIG = {
   LINE_ID: '@playroom.nk',
   OPEN: 11, CLOSE: 22, DAYS: 14, HAPPY_END: 17,
   REFRESH_MS: 60000,
+  SOFT: { from: '2026-12-22', to: '2026-12-26', paddle: 50, deposit: 100, minPeople: 4 }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
   COURTS: [
     { key: 'flow',   en: 'Flow Court',   th: 'สนามฟ้า', color: 'var(--blue)',   happy: 240, peak: 300 },
     { key: 'sunset', en: 'Sunset Court', th: 'สนามส้ม', color: 'var(--orange)', happy: 280, peak: 340 }
@@ -153,9 +162,10 @@ function buildDays() {
   });
 }
 
-const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new Set(), sel: new Set(), updated: null, err: false, demo: !CONFIG.API_URL };
+const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new Set(), sel: new Set(), people: 4, paddles: 4, updated: null, err: false, demo: !CONFIG.API_URL };
 const hours = Array.from({ length: CONFIG.CLOSE - CONFIG.OPEN }, (_, i) => CONFIG.OPEN + i);
 
+const isSoft = day => day.key >= CONFIG.SOFT.from && day.key <= CONFIG.SOFT.to;
 const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
 const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
 const isPast = (day, h) => { if (day.i !== 0) return false; const n = bkkNow(); return h <= n.h; };
@@ -166,7 +176,7 @@ function renderDays() {
   $('#days').innerHTML = state.days.map(d => `
     <button class="day th" type="button" data-i="${d.i}" aria-pressed="${d.i === state.dayIdx}">
       <small>${d.i === 0 ? 'วันนี้' : TH_D[d.dow]}</small><b>${d.d}</b><small>${TH_M[d.m]}</small>
-      <span class="free">ว่าง ${freeCount(d)}</span>
+      <span class="free">ว่าง ${freeCount(d)}</span>${isSoft(d) ? '<i class="sdot" aria-label="Soft Opening"></i>' : ''}
     </button>`).join('');
 }
 
@@ -174,6 +184,7 @@ function renderBoard() {
   const day = state.days[state.dayIdx];
   $('#dtitle').textContent = `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]}`;
   $('#dprice').textContent = isAllPeak(day) ? (state.holidays.has(day.key) && day.dow > 0 && day.dow < 6 ? 'วันหยุดนักขัตฤกษ์ ราคา Peak ทั้งวัน' : 'ราคา Peak ทั้งวัน') : 'Happy Hour ถึง 17:00 แล้วเป็นราคา Peak';
+  $('#soft').hidden = !isSoft(day);
   const head = `<div></div>` + CONFIG.COURTS.map(c => `<div class="chead" style="background:${c.color}"><b>${c.en}</b><span>${c.th}</span></div>`).join('');
   const rows = hours.map(h => `<div class="time">${pad(h)}:00<small>- ${pad(h + 1)}:00</small></div>` + CONFIG.COURTS.map(c => {
     const id = `${c.key}|${h}`;
@@ -187,11 +198,10 @@ function renderBoard() {
 
 function selection() {
   const day = state.days[state.dayIdx];
+  const soft = isSoft(day);
   const groups = [];
-  let total = 0;
   CONFIG.COURTS.forEach(c => {
     const hs = hours.filter(h => state.sel.has(`${c.key}|${h}`));
-    hs.forEach(h => total += priceOf(c, day, h));
     let start = null, prev = null;
     hs.forEach(h => {
       if (start === null) start = h;
@@ -199,24 +209,39 @@ function selection() {
       prev = h;
     });
     if (start !== null) groups.push({ c, from: start, to: prev + 1 });
-    groups.forEach(g => { if (g.c === c && g.price === undefined) { g.price = 0; for (let h = g.from; h < g.to; h++) g.price += priceOf(c, day, h); } });
   });
-  return { day, groups, total };
+  groups.sort((a, b) => a.from - b.from);
+  groups.forEach((g, i) => {
+    g.free = soft && i === 0;
+    g.price = 0;
+    for (let h = g.from; h < g.to; h++) if (!(g.free && h === g.from)) g.price += priceOf(g.c, day, h);
+  });
+  const total = groups.reduce((a, g) => a + g.price, 0);
+  return { day, soft, groups, total };
+}
+
+function stepper(key, label, val, min, max) {
+  return `<div class="step"><span>${label}</span><button type="button" data-step="${key}" data-d="-1" aria-label="ลด${label}" ${val <= min ? 'disabled' : ''}>−</button><b>${val}</b><button type="button" data-step="${key}" data-d="1" aria-label="เพิ่ม${label}" ${val >= max ? 'disabled' : ''}>+</button></div>`;
 }
 
 function renderBar() {
-  const { day, groups, total } = selection();
+  const { day, soft, groups, total } = selection();
   if (!groups.length) {
     $('#bar').innerHTML = `<div class="sum">แตะช่องที่ว่างเพื่อเลือกเวลา<br>เลือกได้หลายชั่วโมง</div><a class="btn ghost" href="https://line.me/R/ti/p/${lineEnc}">แชทกับเรา</a>`;
     return;
   }
-  const lines = groups.map(g => `${g.c.th} (${g.c.en}) ${pad(g.from)}:00-${pad(g.to)}:00`);
+  const S = CONFIG.SOFT;
   const fmt = n => n.toLocaleString('th-TH');
-  const body = groups.flatMap((g, i) => [...(i ? [''] : []), `${g.c.th} (${g.c.en}) ${pad(g.from)}:00-${pad(g.to)}:00`, `จำนวน ${g.to - g.from} ชั่วโมง`, `ค่าสนาม ${fmt(g.price)} บาท`]);
+  const body = groups.flatMap((g, i) => [...(i ? [''] : []), `${g.c.th} (${g.c.en}) ${pad(g.from)}:00-${pad(g.to)}:00`, `จำนวน ${g.to - g.from} ชั่วโมง`, `ค่าสนาม ${fmt(g.price)} บาท${g.free ? ' (ชั่วโมงแรกไม่เสียค่าสนาม)' : ''}`]);
   const totalHours = groups.reduce((a, g) => a + g.to - g.from, 0);
   const sum = groups.length > 1 ? ['', `รวมทั้งหมด ${totalHours} ชั่วโมง`, `ค่าสนามรวม ${fmt(total)} บาท`] : [];
-  const msg = [`สวัสดี PLAYROOM ขอจองสนาม`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...body, ...sum].join('\n');
-  $('#bar').innerHTML = `<div class="sum"><b>฿${total.toLocaleString('th-TH')}</b><br>${lines.map(l => l.replace(/ \(.*\)/, '')).join('<br>')}</div><a class="btn go" href="https://line.me/R/oaMessage/${lineEnc}/?${encodeURIComponent(msg)}">ส่งคำขอจอง</a>`;
+  const paddleFee = state.paddles * S.paddle;
+  const extra = soft ? ['', `จำนวนคน ${state.people} คน`, `เช่าไม้ ${state.paddles} ไม้ ${fmt(paddleFee)} บาท`, `มัดจำ ${S.deposit} บาทต่อกลุ่ม (หักเป็นค่าเช่าไม้)`] : [];
+  const msg = [`สวัสดี PLAYROOM ขอจองสนาม${soft ? ' (Soft Opening)' : ''}`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...body, ...sum, ...extra].join('\n');
+  const lines = groups.map(g => `${g.c.th} ${pad(g.from)}:00-${pad(g.to)}:00`).join('<br>');
+  const steps = soft ? `<div class="steps">${stepper('people', 'จำนวนคน', state.people, S.minPeople, 20)}${stepper('paddles', 'เช่าไม้', state.paddles, 0, state.people)}</div>` : '';
+  const head = soft ? `ค่าสนาม ฿${fmt(total)} · ค่าไม้ ฿${fmt(paddleFee)}` : `฿${fmt(total)}`;
+  $('#bar').innerHTML = `${steps}<div class="sum"><b>${head}</b><br>${lines}</div><a class="btn go" href="https://line.me/R/oaMessage/${lineEnc}/?${encodeURIComponent(msg)}">ส่งคำขอจอง</a>`;
 }
 
 function renderStatus() {
@@ -262,6 +287,16 @@ $('#board').addEventListener('click', e => {
   const id = b.dataset.id;
   state.sel.has(id) ? state.sel.delete(id) : state.sel.add(id);
   renderBoard(); renderBar();
+});
+$('#bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return;
+  const d = +b.dataset.d;
+  if (b.dataset.step === 'people') {
+    const was = state.people;
+    state.people = Math.max(CONFIG.SOFT.minPeople, Math.min(20, state.people + d));
+    if (state.paddles === was || state.paddles > state.people) state.paddles = state.people;
+  } else state.paddles = Math.max(0, Math.min(state.people, state.paddles + d));
+  renderBar();
 });
 $('#refresh').addEventListener('click', load);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
