@@ -175,7 +175,7 @@ function renderBoard() {
   $('#dtitle').textContent = `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]}`;
   $('#dprice').textContent = isAllPeak(day) ? (state.holidays.has(day.key) && day.dow > 0 && day.dow < 6 ? 'วันหยุดนักขัตฤกษ์ ราคา Peak ทั้งวัน' : 'ราคา Peak ทั้งวัน') : 'Happy Hour ถึง 17:00 แล้วเป็นราคา Peak';
   const head = `<div></div>` + CONFIG.COURTS.map(c => `<div class="chead" style="background:${c.color}"><b>${c.en}</b><span>${c.th}</span></div>`).join('');
-  const rows = hours.map(h => `<div class="time">${pad(h)}:00<small>${pad(h + 1)}:00</small></div>` + CONFIG.COURTS.map(c => {
+  const rows = hours.map(h => `<div class="time">${pad(h)}:00<small>- ${pad(h + 1)}:00</small></div>` + CONFIG.COURTS.map(c => {
     const id = `${c.key}|${h}`;
     if (isPast(day, h)) return `<button class="cell ${c.key} past" disabled><span class="s">ผ่านมาแล้ว</span></button>`;
     if (isFull(day, c.key, h)) return `<button class="cell ${c.key} full" disabled aria-label="${c.en} ${pad(h)}:00 เต็ม"><span class="s">เต็ม</span></button>`;
