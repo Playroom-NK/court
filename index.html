@@ -32,13 +32,14 @@ header{padding:28px 0 8px;position:relative}
 .sobanner{position:relative;display:grid;gap:2px;margin:20px 0 4px;padding:18px 18px 18px 22px;background:var(--orange);color:var(--steady);border-radius:18px;transform:rotate(-1.5deg);
   -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-.sb1{font-weight:700;font-size:clamp(30px,8.5vw,44px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.sb1{font-weight:700;font-size:clamp(26px,7.6vw,40px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
 .sb2{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.1}
 .sb5{display:block;white-space:nowrap;font-size:clamp(11px,3.3vw,15px)}
 .sb4{display:block;white-space:nowrap;font-size:clamp(10px,3.15vw,13.5px)}
 .sb3{font-size:14px;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
 .info{position:relative}
-.paddle{position:absolute;top:6px;right:14px;width:clamp(66px,19vw,88px);height:auto;transform:rotate(-8deg);filter:drop-shadow(0 6px 10px rgba(30,30,30,.15));pointer-events:none}
+.sowrap{position:relative}
+.paddle{position:absolute;top:-22px;right:12px;width:clamp(56px,16vw,76px);height:auto;transform:rotate(-26deg);filter:drop-shadow(2px 3px 2px rgba(30,30,30,.3));pointer-events:none}
 .courts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .ccard{position:relative;border-radius:18px;padding:16px 14px 14px;color:var(--steady)}
 .ccard.flow{background:var(--blue)}.ccard.sunset{background:var(--orange)}
@@ -94,8 +95,8 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 .btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
 .btn.go{background:var(--lime);color:var(--steady)}
 .btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
-.info{padding:8px 0 12px}
-.info h3{font-size:22px;margin:0 0 14px;font-weight:700;min-height:100px;display:flex;align-items:flex-end}
+.info{padding:28px 0 12px}
+.info h3{font-size:22px;margin:0 0 14px;font-weight:700;}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.n{text-align:right;font-weight:700;white-space:nowrap;font-size:21px}
@@ -105,6 +106,7 @@ ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
 li{padding-left:18px;position:relative}
 li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sand)}
 footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
+.social{display:flex;gap:12px;margin-top:14px}.social a{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center}.social a:hover{background:var(--ink);color:var(--bg)}.social svg{width:22px;height:22px}
 footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);margin:0 0 6px}
 .demo{display:inline-block;font-size:13px;background:var(--card);border-radius:999px;padding:4px 12px;margin-top:14px}
 @media(max-width:380px){.board{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px}.cell{padding:0 9px}.cell .s{display:none}.btn{padding:0 14px}}
@@ -118,10 +120,13 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
     <img class="sticker" src="sticker.png" width="104" height="104" alt="" aria-hidden="true">
     <h1>COURT <em>Availability</em></h1>
     <p class="lead th">เลือกวันและเวลาที่ว่าง แล้วส่งคำขอจองทาง LINE ได้เลย</p>
-    <div class="sobanner" id="sobanner" hidden>
+    <div class="sowrap" id="sowrap">
+    <div class="sobanner" id="sobanner">
       <span class="sb1">Soft Opening</span>
       <span class="sb2">22-26 Dec</span>
       <span class="sb3 th"><span class="sb5">ชั่วโมงแรกไม่เสียค่าสนาม จ่ายแค่ค่าไม้ ๆ ละ 50 บาท</span><span class="sb4">Sunset Court มา 4 คนขึ้นไป · Flow Court มา 2 คนขึ้นไป</span></span>
+    </div>
+    <img class="paddle" src="paddle.png" width="86" height="126" alt="" aria-hidden="true">
     </div>
     <span class="demo th" id="demo" hidden>ข้อมูลตัวอย่าง ยังไม่ได้เชื่อม Google Sheet</span>
   </header>
@@ -138,7 +143,6 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
   <div class="bar"><div class="barin th" id="bar"></div></div>
 
   <section class="info th">
-    <img class="paddle" src="paddle.png" width="80" height="117" alt="" aria-hidden="true">
     <h3>Good to know</h3>
     <table>
       <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
@@ -159,7 +163,11 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
 
   <footer>
     <p class="tag">Your neighborhood space made for play.</p>
-    <div class="th">LINE <span id="lineid"></span></div>
+    <nav class="social" aria-label="ติดตาม PLAYROOM">
+      <a href="https://www.instagram.com/playroompickleball.nk/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/Playroompickleball.nk" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h2.2V4.8h-2.6C10.9 4.8 10 6.5 10 8.7V11H7.8v3.1H10V21h3.2v-6.9h2.5l.5-3.1h-3V9.1c0-.7.3-1.1.8-1.1z"/></svg></a>
+      <a href="https://www.tiktok.com/@playroom.mini.pickleball" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 3c.3 2.3 1.7 3.8 4 4.1v3.1c-1.5 0-2.9-.5-4-1.3v6.2a6.1 6.1 0 1 1-6.1-6.1h.5v3.2h-.5a2.9 2.9 0 1 0 2.9 2.9V3h3.2z"/></svg></a>
+    </nav>
   </footer>
 </div>
 
@@ -290,7 +298,7 @@ function renderStatus() {
   $('#status').textContent = state.demo ? 'ตัวอย่างการแสดงผล' : state.err ? 'อัปเดตไม่สำเร็จ ลองรีเฟรชอีกครั้ง' : state.updated ? `อัปเดตล่าสุด ${pad(state.updated.getHours())}:${pad(state.updated.getMinutes())} น.` : 'กำลังโหลด';
 }
 
-function render() { $('#sobanner').hidden = !softLive(); $('#soli').hidden = !softLive(); renderDays(); renderBoard(); renderBar(); renderStatus(); }
+function render() { $('#sowrap').hidden = !softLive(); $('#soli').hidden = !softLive(); renderDays(); renderBoard(); renderBar(); renderStatus(); }
 
 function demoData() {
   const hash = s => { let x = 7; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 9973; return x; };
@@ -343,7 +351,6 @@ $('#refresh').addEventListener('click', load);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(load, CONFIG.REFRESH_MS);
 
-$('#lineid').textContent = CONFIG.LINE_ID;
 $('#rates').innerHTML = CONFIG.COURTS.map(c => `<tr><td class="nw">${c.en}<br><small>${c.th}</small></td><td class="n">${c.happy}</td><td class="n">${c.peak}</td></tr>`).join('');
 render();
 load();
