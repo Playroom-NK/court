@@ -37,6 +37,8 @@ header{padding:28px 0 8px;position:relative}
 .sb5{display:block;white-space:nowrap;font-size:clamp(11px,3.3vw,15px)}
 .sb4{display:block;white-space:nowrap;font-size:clamp(10px,3.15vw,13.5px)}
 .sb3{font-size:14px;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
+.info{position:relative}
+.paddle{position:absolute;top:6px;right:14px;width:clamp(66px,19vw,88px);height:auto;transform:rotate(-8deg);filter:drop-shadow(0 6px 10px rgba(30,30,30,.15));pointer-events:none}
 .courts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .ccard{position:relative;border-radius:18px;padding:16px 14px 14px;color:var(--steady)}
 .ccard.flow{background:var(--blue)}.ccard.sunset{background:var(--orange)}
@@ -92,8 +94,8 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 .btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
 .btn.go{background:var(--lime);color:var(--steady)}
 .btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
-.info{padding:28px 0 12px}
-.info h3{font-size:22px;margin:0 0 14px;font-weight:700}
+.info{padding:8px 0 12px}
+.info h3{font-size:22px;margin:0 0 14px;font-weight:700;min-height:100px;display:flex;align-items:flex-end}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.n{text-align:right;font-weight:700;white-space:nowrap;font-size:21px}
@@ -136,6 +138,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
   <div class="bar"><div class="barin th" id="bar"></div></div>
 
   <section class="info th">
+    <img class="paddle" src="paddle.png" width="80" height="117" alt="" aria-hidden="true">
     <h3>Good to know</h3>
     <table>
       <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
