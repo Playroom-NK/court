@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYROOM Court Availability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: relaxed social club, calm and airy, never a sports-venue board
+   IDEA: the front-desk court board of a small club
+   PICTURE: the live two-court time board itself
+   COLOUR and TYPE: Sand Light ground, Flow blue + Sunset orange, one lime CTA.
+     Henderson Sans and FC Vision are the brand fonts; Instrument Sans and Anuphan are stand-ins until the web fonts are added.
+   LAYOUT: title, day strip, board, sticky booking bar, good to know */
+:root{color-scheme:light dark;
+  --sandl:#e4ded8;--sand:#c8bdb0;--orange:#fe492a;--blue:#a1d9fc;--steady:#1e1e1e;--lime:#dff356;
+  --bg:light-dark(#e4ded8,#1e1e1e);--ink:light-dark(#1e1e1e,#e4ded8);
+  --card:light-dark(#f4f0ec,#2a2826);--muted:light-dark(#6f675f,#a89f95);--line:light-dark(#c8bdb0,#4a4540);
+  --full:light-dark(#d3cac0,#34302c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Henderson Sans','Instrument Sans','FC Vision','Anuphan',system-ui,sans-serif;overflow-x:clip}
+.th{font-family:'FC Vision','Anuphan','Henderson Sans','Instrument Sans',sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:32px 0 8px}
+.brand{font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-weight:700;font-size:clamp(36px,9vw,52px);line-height:1;margin:18px 0 10px;text-wrap:balance}
+h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(--orange)}
+.lead{margin:0;color:var(--muted);font-size:16px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 0 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:64px;min-height:84px;border:1.5px solid var(--line);border-radius:18px;background:transparent;color:var(--ink);font:inherit;padding:8px 4px;cursor:pointer;display:grid;gap:0;justify-items:center}
+.day b{font-size:24px;line-height:1.1;font-weight:600;font-family:'Henderson Sans','Instrument Sans',sans-serif}
+.day small{font-size:13px}
+.day .free{font-size:13px;color:var(--muted)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-pressed=true] .free{color:inherit;opacity:.75}
+.day:focus-visible,.cell:focus-visible,.btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.dayinfo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.dayinfo h2{margin:0;font-size:20px;font-weight:600}
+.dayinfo p{margin:0;font-size:14px;color:var(--muted)}
+.board{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.chead{padding:12px 12px 10px;border-radius:16px;color:var(--steady)}
+.chead b{display:block;font-size:16px;line-height:1.2}
+.chead span{font-size:13px}
+.time{font-size:15px;font-weight:600;padding-top:14px;white-space:nowrap}
+.time small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.2}
+.cell{min-height:56px;border:1.5px solid transparent;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;text-align:left}
+.cell .p{font-weight:600;white-space:nowrap}
+.cell .s{font-size:13px;color:var(--muted);white-space:nowrap}
+.cell.flow:hover:not(:disabled){border-color:var(--blue)}.cell.sunset:hover:not(:disabled){border-color:var(--orange)}
+.cell.sel{color:var(--steady)}.cell.sel .s{color:var(--steady)}
+.cell.sel.flow{background:var(--blue)}.cell.sel.sunset{background:var(--orange)}
+.cell.full{cursor:default;background:repeating-linear-gradient(135deg,var(--full) 0 6px,transparent 6px 12px);border-color:var(--full)}
+.cell.past{cursor:default;opacity:.38}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;font-size:13px;color:var(--muted)}
+.status button{font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}
+.bar{position:sticky;bottom:0;z-index:5;margin-top:24px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 18px)}
+.barin{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:12px 12px 12px 18px}
+.sum{flex:1;font-size:14px;line-height:1.4}
+.sum b{font-size:16px}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.go{background:var(--lime);color:var(--steady)}
+.btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.info{padding:28px 0 12px}
+.info h3{font-size:22px;margin:0 0 14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;font-weight:600;white-space:nowrap}
+th{font-weight:600}.nw{white-space:nowrap}thead th+th{text-align:right}th small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.3}
+.cap{font-size:13px;color:var(--muted);margin:8px 0 0}
+ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
+li{padding-left:18px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sand)}
+footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);margin:0 0 6px}
+.demo{display:inline-block;font-size:13px;background:var(--card);border-radius:999px;padding:4px 12px;margin-top:14px}
+@media(max-width:380px){.board{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px}.cell{padding:0 9px}.cell .s{display:none}.btn{padding:0 14px}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">PLAYROOM Mini Pickleball Club</div>
+    <h1>Court <em>Availability</em></h1>
+    <p class="lead th">เลือกวันและเวลาที่ว่าง แล้วส่งคำขอจองทาง LINE ได้เลย</p>
+    <span class="demo th" id="demo" hidden>ข้อมูลตัวอย่าง ยังไม่ได้เชื่อม Google Sheet</span>
+  </header>
+
+  <nav class="days" id="days" aria-label="เลือกวัน"></nav>
+
+  <section>
+    <div class="dayinfo"><h2 class="th" id="dtitle"></h2><p class="th" id="dprice"></p></div>
+    <div class="board th" id="board"></div>
+    <div class="status th"><span id="status"></span><button id="refresh" type="button">รีเฟรช</button></div>
+  </section>
+
+  <div class="bar"><div class="barin th" id="bar"></div></div>
+
+  <section class="info th">
+    <h3>Good to know</h3>
+    <table>
+      <thead><tr><th>สนาม</th><th class="nw">Happy Hour<small>จ.-ศ.<br>11:00-17:00</small></th><th>Peak<small>17:00 เป็นต้นไป, ส.-อา. และวันหยุดนักขัตฤกษ์ทั้งวัน</small></th></tr></thead>
+      <tbody id="rates"></tbody>
+    </table>
+    <p class="cap">ราคาต่อชั่วโมงต่อสนาม (บาท) จองข้ามช่วงเวลาคิดตามแต่ละชั่วโมง</p>
+    <ul>
+      <li>ช่องเวลาเป็นของคุณเมื่อโอนเงินเรียบร้อย ใครโอนก่อนได้ก่อน</li>
+      <li>เช่าไม้ 50 บาทต่อไม้ ต่อการจอง</li>
+      <li>มีลูกให้ ไม่คิดเพิ่ม</li>
+      <li>เวลาเปิด 11:00-22:00</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="tag">Your neighborhood space made for play.</p>
+    <div class="th">LINE <span id="lineid"></span></div>
+  </footer>
+</div>
+
+<script>
+{
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbzRkL7yqPwzJg1WVeJX8lYaj9lTTss_1g0PNQw185Lyt6kBNQJJ7Z4JMZrymqCutlyBcQ/exec',            // วาง URL ของ Apps Script Web App ตรงนี้ (ลงท้ายด้วย /exec)
+  LINE_ID: '@playroom.nk',
+  OPEN: 11, CLOSE: 22, DAYS: 14, HAPPY_END: 17,
+  REFRESH_MS: 60000,
+  COURTS: [
+    { key: 'flow',   en: 'Flow Court',   th: 'สนามฟ้า', color: 'var(--blue)',   happy: 240, peak: 300 },
+    { key: 'sunset', en: 'Sunset Court', th: 'สนามส้ม', color: 'var(--orange)', happy: 280, peak: 340 }
+  ]
+};
+const TH_D = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const TH_DL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const lineEnc = encodeURIComponent(CONFIG.LINE_ID);
+
+function bkkNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour, mi: +p.minute };
+}
+function buildDays() {
+  const n = bkkNow(), base = Date.UTC(n.y, n.m - 1, n.d);
+  return Array.from({ length: CONFIG.DAYS }, (_, i) => {
+    const t = new Date(base + i * 864e5);
+    return { i, key: `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`, dow: t.getUTCDay(), d: t.getUTCDate(), m: t.getUTCMonth(), y: t.getUTCFullYear() };
+  });
+}
+
+const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new Set(), sel: new Set(), updated: null, err: false, demo: !CONFIG.API_URL };
+const hours = Array.from({ length: CONFIG.CLOSE - CONFIG.OPEN }, (_, i) => CONFIG.OPEN + i);
+
+const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
+const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
+const isPast = (day, h) => { if (day.i !== 0) return false; const n = bkkNow(); return h <= n.h; };
+const isFull = (day, c, h) => state.booked.has(`${day.key}|${c}|${h}`);
+const freeCount = day => CONFIG.COURTS.reduce((a, c) => a + hours.filter(h => !isPast(day, h) && !isFull(day, c.key, h)).length, 0);
+
+function renderDays() {
+  $('#days').innerHTML = state.days.map(d => `
+    <button class="day th" type="button" data-i="${d.i}" aria-pressed="${d.i === state.dayIdx}">
+      <small>${d.i === 0 ? 'วันนี้' : TH_D[d.dow]}</small><b>${d.d}</b><small>${TH_M[d.m]}</small>
+      <span class="free">ว่าง ${freeCount(d)}</span>
+    </button>`).join('');
+}
+
+function renderBoard() {
+  const day = state.days[state.dayIdx];
+  $('#dtitle').textContent = `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]}`;
+  $('#dprice').textContent = isAllPeak(day) ? (state.holidays.has(day.key) && day.dow > 0 && day.dow < 6 ? 'วันหยุดนักขัตฤกษ์ ราคา Peak ทั้งวัน' : 'ราคา Peak ทั้งวัน') : 'Happy Hour ถึง 17:00 แล้วเป็นราคา Peak';
+  const head = `<div></div>` + CONFIG.COURTS.map(c => `<div class="chead" style="background:${c.color}"><b>${c.en}</b><span>${c.th}</span></div>`).join('');
+  const rows = hours.map(h => `<div class="time">${pad(h)}:00<small>${pad(h + 1)}:00</small></div>` + CONFIG.COURTS.map(c => {
+    const id = `${c.key}|${h}`;
+    if (isPast(day, h)) return `<button class="cell ${c.key} past" disabled><span class="s">ผ่านมาแล้ว</span></button>`;
+    if (isFull(day, c.key, h)) return `<button class="cell ${c.key} full" disabled aria-label="${c.en} ${pad(h)}:00 เต็ม"><span class="s">เต็ม</span></button>`;
+    const on = state.sel.has(id);
+    return `<button class="cell ${c.key}${on ? ' sel' : ''}" type="button" data-id="${id}" aria-pressed="${on}" aria-label="${c.en} ${pad(h)}:00 ${priceOf(c, day, h)} บาท"><span class="p">฿${priceOf(c, day, h)}</span><span class="s">${on ? 'เลือกแล้ว' : 'ว่าง'}</span></button>`;
+  }).join('')).join('');
+  $('#board').innerHTML = head + rows;
+}
+
+function selection() {
+  const day = state.days[state.dayIdx];
+  const groups = [];
+  let total = 0;
+  CONFIG.COURTS.forEach(c => {
+    const hs = hours.filter(h => state.sel.has(`${c.key}|${h}`));
+    hs.forEach(h => total += priceOf(c, day, h));
+    let start = null, prev = null;
+    hs.forEach(h => {
+      if (start === null) start = h;
+      else if (h !== prev + 1) { groups.push({ c, from: start, to: prev + 1 }); start = h; }
+      prev = h;
+    });
+    if (start !== null) groups.push({ c, from: start, to: prev + 1 });
+  });
+  return { day, groups, total };
+}
+
+function renderBar() {
+  const { day, groups, total } = selection();
+  if (!groups.length) {
+    $('#bar').innerHTML = `<div class="sum">แตะช่องที่ว่างเพื่อเลือกเวลา<br>เลือกได้หลายชั่วโมง</div><a class="btn ghost" href="https://line.me/R/ti/p/${lineEnc}">แชทกับเรา</a>`;
+    return;
+  }
+  const lines = groups.map(g => `${g.c.th} (${g.c.en}) ${pad(g.from)}:00-${pad(g.to)}:00`);
+  const msg = [`สวัสดี PLAYROOM ขอจองสนาม`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...lines, `รวมค่าสนาม ${total.toLocaleString('th-TH')} บาท`].join('\n');
+  $('#bar').innerHTML = `<div class="sum"><b>฿${total.toLocaleString('th-TH')}</b><br>${lines.map(l => l.replace(/ \(.*\)/, '')).join('<br>')}</div><a class="btn go" href="https://line.me/R/oaMessage/${lineEnc}/?${encodeURIComponent(msg)}">ส่งคำขอจอง</a>`;
+}
+
+function renderStatus() {
+  $('#demo').hidden = !state.demo;
+  $('#status').textContent = state.demo ? 'ตัวอย่างการแสดงผล' : state.err ? 'อัปเดตไม่สำเร็จ ลองรีเฟรชอีกครั้ง' : state.updated ? `อัปเดตล่าสุด ${pad(state.updated.getHours())}:${pad(state.updated.getMinutes())} น.` : 'กำลังโหลด';
+}
+
+function render() { renderDays(); renderBoard(); renderBar(); renderStatus(); }
+
+function demoData() {
+  const hash = s => { let x = 7; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 9973; return x; };
+  state.booked = new Set();
+  state.days.forEach(d => CONFIG.COURTS.forEach(c => hours.forEach(h => {
+    const v = hash(d.key + c.key + h);
+    if ((h >= 17 && v % 3 === 0) || (h < 17 && v % 6 === 0)) state.booked.add(`${d.key}|${c.key}|${h}`);
+  })));
+}
+
+async function load() {
+  const fresh = buildDays();
+  if (fresh[0].key !== state.days[0].key) { state.days = fresh; state.dayIdx = 0; state.sel.clear(); }
+  if (state.demo) { demoData(); render(); return; }
+  try {
+    const r = await fetch(CONFIG.API_URL, { cache: 'no-store' });
+    const j = await r.json();
+    state.booked = new Set((j.booked || []).map(b => `${b.d}|${b.c}|${b.h}`));
+    state.holidays = new Set(j.holidays || []);
+    state.updated = new Date();
+    state.err = false;
+    const day = state.days[state.dayIdx];
+    [...state.sel].forEach(id => { const [c, h] = id.split('|'); if (isFull(day, c, +h)) state.sel.delete(id); });
+  } catch (e) { state.err = true; }
+  render();
+}
+
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b) return;
+  const i = +b.dataset.i; if (i === state.dayIdx) return;
+  state.dayIdx = i; state.sel.clear(); render();
+});
+$('#board').addEventListener('click', e => {
+  const b = e.target.closest('.cell[data-id]'); if (!b) return;
+  const id = b.dataset.id;
+  state.sel.has(id) ? state.sel.delete(id) : state.sel.add(id);
+  renderBoard(); renderBar();
+});
+$('#refresh').addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(load, CONFIG.REFRESH_MS);
+
+$('#lineid').textContent = CONFIG.LINE_ID;
+$('#rates').innerHTML = CONFIG.COURTS.map(c => `<tr><td class="nw">${c.th}<br><small>${c.en}</small></td><td class="n">${c.happy}</td><td class="n">${c.peak}</td></tr>`).join('');
+render();
+load();
+}
+</script>
+</body>
+</html>
