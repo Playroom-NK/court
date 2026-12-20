@@ -29,12 +29,13 @@ header{padding:28px 0 8px;position:relative}
 .sticker{position:absolute;top:14px;right:-6px;width:clamp(78px,22vw,104px);height:auto;filter:drop-shadow(0 4px 10px rgba(30,30,30,.18))}
 @media(prefers-reduced-motion:no-preference){.sticker{animation:spin 28s linear infinite}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sobanner{position:relative;display:grid;gap:2px;margin:20px 0 4px;padding:18px 22px 18px 26px;background:var(--orange);color:var(--steady);border-radius:18px;transform:rotate(-1.5deg);
+.sobanner{position:relative;display:grid;gap:2px;margin:20px 0 4px;padding:18px 18px 18px 22px;background:var(--orange);color:var(--steady);border-radius:18px;transform:rotate(-1.5deg);
   -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
 .sb1{font-weight:700;font-size:clamp(30px,8.5vw,44px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
 .sb2{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.1}
-.sb3{font-size:14px;text-wrap:balance;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
+.sb4{display:block;white-space:nowrap;font-size:clamp(10px,3.15vw,13.5px)}
+.sb3{font-size:14px;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
 .courts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .ccard{position:relative;border-radius:18px;padding:16px 14px 14px;color:var(--steady)}
 .ccard.flow{background:var(--blue)}.ccard.sunset{background:var(--orange)}
@@ -117,7 +118,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
     <div class="sobanner" id="sobanner" hidden>
       <span class="sb1">Soft Opening</span>
       <span class="sb2">22-26 Dec</span>
-      <span class="sb3 th">ชั่วโมงแรกไม่เสียค่าสนาม<br>Sunset Court มา 4 คนขึ้นไป<br>Flow Court มา 2 คนขึ้นไป</span>
+      <span class="sb3 th">ชั่วโมงแรกไม่เสียค่าสนาม<span class="sb4">Sunset Court มา 4 คนขึ้นไป · Flow Court มา 2 คนขึ้นไป</span></span>
     </div>
     <span class="demo th" id="demo" hidden>ข้อมูลตัวอย่าง ยังไม่ได้เชื่อม Google Sheet</span>
   </header>
@@ -137,7 +138,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
     <h3>Good to know</h3>
     <table>
       <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
-      <thead><tr><th>Court</th><th><span class="nw">Happy Hour</span><small>จ.-ศ.<br><span class="nw">11:00-17:00</span></small></th><th><span class="nw">Peak Hour</span><small><span class="nw">17:00 เป็นต้นไป</span><br><span class="nw">ส.-อา. และวันหยุด</span><br><span class="nw">นักขัตฤกษ์ทั้งวัน</span></small></th></tr></thead>
+      <thead><tr><th>Court</th><th><span class="nw">Happy Hour</span><small>จ.-ศ.<br><span class="nw">11:00-17:00</span></small></th><th><span class="nw">Peak Hour</span><small><span class="nw">จ.-ศ. 17:00-22:00</span><br><span class="nw">ส.-อา. วันหยุด ทั้งวัน</span></small></th></tr></thead>
       <tbody id="rates"></tbody>
     </table>
     <p class="cap">ราคาต่อชั่วโมงต่อสนาม (บาท) จองข้ามช่วงเวลาคิดตามแต่ละชั่วโมง</p>
