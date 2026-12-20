@@ -199,6 +199,7 @@ function selection() {
       prev = h;
     });
     if (start !== null) groups.push({ c, from: start, to: prev + 1 });
+    groups.forEach(g => { if (g.c === c && g.price === undefined) { g.price = 0; for (let h = g.from; h < g.to; h++) g.price += priceOf(c, day, h); } });
   });
   return { day, groups, total };
 }
@@ -210,7 +211,11 @@ function renderBar() {
     return;
   }
   const lines = groups.map(g => `${g.c.th} (${g.c.en}) ${pad(g.from)}:00-${pad(g.to)}:00`);
-  const msg = [`สวัสดี PLAYROOM ขอจองสนาม`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...lines, `รวมค่าสนาม ${total.toLocaleString('th-TH')} บาท`].join('\n');
+  const fmt = n => n.toLocaleString('th-TH');
+  const body = groups.flatMap((g, i) => [...(i ? [''] : []), `${g.c.th} (${g.c.en}) ${pad(g.from)}:00-${pad(g.to)}:00`, `จำนวน ${g.to - g.from} ชั่วโมง`, `ค่าสนาม ${fmt(g.price)} บาท`]);
+  const totalHours = groups.reduce((a, g) => a + g.to - g.from, 0);
+  const sum = groups.length > 1 ? ['', `รวมทั้งหมด ${totalHours} ชั่วโมง`, `ค่าสนามรวม ${fmt(total)} บาท`] : [];
+  const msg = [`สวัสดี PLAYROOM ขอจองสนาม`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...body, ...sum].join('\n');
   $('#bar').innerHTML = `<div class="sum"><b>฿${total.toLocaleString('th-TH')}</b><br>${lines.map(l => l.replace(/ \(.*\)/, '')).join('<br>')}</div><a class="btn go" href="https://line.me/R/oaMessage/${lineEnc}/?${encodeURIComponent(msg)}">ส่งคำขอจอง</a>`;
 }
 
