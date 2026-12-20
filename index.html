@@ -29,7 +29,8 @@ header{padding:28px 0 8px;position:relative}
 .sticker{position:absolute;top:14px;right:-6px;width:clamp(78px,22vw,104px);height:auto;filter:drop-shadow(0 4px 10px rgba(30,30,30,.18))}
 @media(prefers-reduced-motion:no-preference){.sticker{animation:spin 28s linear infinite}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sobanner{position:relative;display:grid;gap:2px;margin:52px 0 4px;padding:18px 18px 18px 22px;background:var(--orange);color:var(--steady);border-radius:18px;transform:rotate(-1.5deg);
+.sobanner{position:relative;z-index:2;display:grid;gap:2px;padding:18px 18px 18px 22px;color:var(--steady)}
+.sobg{position:absolute;inset:0;z-index:0;background:var(--orange);border-radius:18px;
   -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
 .sb1{font-weight:700;font-size:clamp(26px,7.2vw,38px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
@@ -38,8 +39,8 @@ header{padding:28px 0 8px;position:relative}
 .sb4{display:block;white-space:nowrap;font-size:clamp(10px,3.15vw,13.5px)}
 .sb3{font-size:14px;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
 .info{position:relative}
-.sowrap{position:relative}
-.paddle{position:absolute;top:max(-9vw,-42px);right:min(1vw,6px);width:23vw;max-width:104px;height:auto;transform:rotate(14deg);filter:drop-shadow(2px 3px 2px rgba(30,30,30,.3));pointer-events:none}
+.sowrap{position:relative;margin:52px 0 4px;transform:rotate(-1.5deg)}
+.paddle{position:absolute;z-index:1;top:max(-9vw,-42px);right:min(1vw,6px);width:23vw;max-width:104px;height:auto;transform:rotate(14deg);filter:drop-shadow(2px 3px 2px rgba(30,30,30,.3));pointer-events:none}
 .courts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
 .ccard{position:relative;border-radius:18px;padding:16px 14px 14px;color:var(--steady)}
 .ccard.flow{background:var(--blue)}.ccard.sunset{background:var(--orange)}
@@ -121,12 +122,13 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
     <h1>COURT <em>Availability</em></h1>
     <p class="lead th">เลือกวันและเวลาที่ว่าง แล้วส่งคำขอจองทาง LINE ได้เลย</p>
     <div class="sowrap" id="sowrap">
-    <div class="sobanner" id="sobanner">
+    <div class="sobg" aria-hidden="true"></div>
+    <img class="paddle" src="paddle.png" width="86" height="126" alt="" aria-hidden="true">
+    <div class="sobanner">
       <span class="sb1">Soft Opening</span>
       <span class="sb2">22-26 Dec</span>
       <span class="sb3 th"><span class="sb5">ชั่วโมงแรกไม่เสียค่าสนาม จ่ายแค่ค่าไม้ ๆ ละ 50 บาท</span><span class="sb4">Sunset Court มา 4 คนขึ้นไป · Flow Court มา 2 คนขึ้นไป</span></span>
     </div>
-    <img class="paddle" src="paddle.png" width="86" height="126" alt="" aria-hidden="true">
     </div>
     <span class="demo th" id="demo" hidden>ข้อมูลตัวอย่าง ยังไม่ได้เชื่อม Google Sheet</span>
   </header>
