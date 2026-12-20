@@ -34,6 +34,7 @@ header{padding:28px 0 8px;position:relative}
   mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
 .sb1{font-weight:700;font-size:clamp(30px,8.5vw,44px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
 .sb2{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(22px,6vw,28px);line-height:1.1}
+.sb5{display:block;white-space:nowrap;font-size:clamp(11px,3.3vw,15px)}
 .sb4{display:block;white-space:nowrap;font-size:clamp(10px,3.15vw,13.5px)}
 .sb3{font-size:14px;margin-top:6px;padding-top:8px;border-top:1.5px dashed rgba(30,30,30,.45)}
 .courts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
@@ -95,7 +96,7 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 .info h3{font-size:22px;margin:0 0 14px;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-td.n{text-align:right;font-weight:600;white-space:nowrap}
+td.n{text-align:right;font-weight:700;white-space:nowrap;font-size:21px}
 th{font-weight:600}.nw{white-space:nowrap}thead th+th,td.n{text-align:center}th small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.3}
 .cap{font-size:13px;color:var(--muted);margin:8px 0 0}
 ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
@@ -118,7 +119,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
     <div class="sobanner" id="sobanner" hidden>
       <span class="sb1">Soft Opening</span>
       <span class="sb2">22-26 Dec</span>
-      <span class="sb3 th">ชั่วโมงแรกไม่เสียค่าสนาม<span class="sb4">Sunset Court มา 4 คนขึ้นไป · Flow Court มา 2 คนขึ้นไป</span></span>
+      <span class="sb3 th"><span class="sb5">ชั่วโมงแรกไม่เสียค่าสนาม จ่ายแค่ค่าไม้ ๆ ละ 50 บาท</span><span class="sb4">Sunset Court มา 4 คนขึ้นไป · Flow Court มา 2 คนขึ้นไป</span></span>
     </div>
     <span class="demo th" id="demo" hidden>ข้อมูลตัวอย่าง ยังไม่ได้เชื่อม Google Sheet</span>
   </header>
@@ -148,9 +149,7 @@ footer .tag{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:
     </div>
     <ul>
       <li>ช่องเวลาเป็นของคุณเมื่อโอนเงินเรียบร้อย ใครโอนก่อนได้ก่อน</li>
-      <li>เช่าไม้ 50 บาทต่อไม้ ต่อการจอง</li>
-      <li>มีลูกให้ ไม่คิดเพิ่ม</li>
-      <li>เวลาเปิด 11:00-22:00</li>
+      <li>เช่าไม้ 50 บาทต่อไม้ ต่อการจอง มีลูกให้ ฟรี!</li>
       <li id="soli">Soft Opening 22-26 ธ.ค. ชั่วโมงแรกไม่เสียค่าสนาม Sunset Court มา 4 คนขึ้นไป Flow Court มา 2 คนขึ้นไป มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</li>
     </ul>
   </section>
