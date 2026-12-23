@@ -96,7 +96,7 @@ h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(-
 .sum b{font-size:16px}
 .btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
 .btn.go{background:var(--lime);color:var(--steady)}
-.btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.ghost{border:1.5px solid var(--steady);background:var(--lime);color:var(--steady)}
 .info{padding:28px 0 12px}
 .info h3{font-size:22px;margin:0 0 14px;font-weight:700;}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -108,8 +108,8 @@ ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:8px;font-size:clam
 li{padding-left:18px;position:relative}
 li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sand)}
 footer{padding:28px 0 40px;font-size:14px;color:var(--muted)}
-.social{display:flex;gap:14px;margin:0 0 16px}.social a{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);display:grid;place-items:center}.social a:hover{background:var(--ink);color:var(--bg)}.social svg{width:27px;height:27px}
-footer .tag{display:inline-block;margin:6px 0 0 !important;padding:8px 16px;background:var(--orange);color:var(--blue);border-radius:4px;transform:rotate(-1.5deg);font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:clamp(16px,4.6vw,20px);line-height:1.2}
+.social{display:flex;gap:14px;margin:0 0 16px}.social a{width:54px;height:54px;border-radius:50%;color:var(--steady);display:grid;place-items:center;transition:transform .15s}.social a:hover{transform:translateY(-2px)}.social a:nth-child(1){background:var(--orange)}.social a:nth-child(2){background:var(--blue)}.social a:nth-child(3){background:var(--lime)}.social a:nth-child(4){background:var(--sand)}.social svg{width:27px;height:27px}
+footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--steady)}
 .demo{display:inline-block;font-size:13px;background:var(--card);border-radius:999px;padding:4px 12px;margin-top:14px}
 @media(max-width:380px){.board{grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px}.cell{padding:0 9px}.cell .s{display:none}.btn{padding:0 14px}}
 @media(prefers-reduced-motion:no-preference){.cell{transition:background .15s,border-color .15s}}
