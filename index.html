@@ -149,7 +149,7 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
     <h3>Good to know</h3>
     <table>
       <colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup>
-      <thead><tr><th>Court</th><th><span class="nw">Happy Hour</span><small>จ.-ศ.<br><span class="nw">11:00-17:00</span></small></th><th><span class="nw">Peak Hour</span><small><span class="nw">จ.-ศ. 17:00-22:00</span><br><span class="nw">ส.-อา. วันหยุด ทั้งวัน</span></small></th></tr></thead>
+      <thead><tr><th>Court</th><th><span class="nw">Happy Hour</span><small>จ.-ศ.<br><span class="nw">11:00-17:00</span></small></th><th><span class="nw">Peak Hour</span><small><span class="nw">จ.-ศ. 17:00-21:00</span><br><span class="nw">ส.-อา. วันหยุด ทั้งวัน</span></small></th></tr></thead>
       <tbody id="rates"></tbody>
     </table>
     <p class="cap">ราคาต่อชั่วโมงต่อสนาม (บาท) จองข้ามช่วงเวลาคิดตามแต่ละชั่วโมง</p>
@@ -180,7 +180,7 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbzRkL7yqPwzJg1WVeJX8lYaj9lTTss_1g0PNQw185Lyt6kBNQJJ7Z4JMZrymqCutlyBcQ/exec',            // วาง URL ของ Apps Script Web App ตรงนี้ (ลงท้ายด้วย /exec)
   LINE_ID: '@playroom.nk',
-  OPEN: 11, CLOSE: 22, DAYS: 14, HAPPY_END: 17,
+  OPEN: 11, CLOSE: 21, DAYS: 14, HAPPY_END: 17,
   REFRESH_MS: 60000,
   START: '2026-12-25', // วันแรกที่เปิดสนาม ก่อนวันนี้จะเริ่มโชว์ตั้งแต่วันนี้
   SOFT: { from: '2026-12-25', to: '2026-12-30', paddle: 50, deposit: 100, minPeople: { sunset: 4, flow: 2 } }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
@@ -294,17 +294,17 @@ function renderBar() {
     return;
   }
   const S = CONFIG.SOFT;
-  if (soft && state.people < minPeople()) { if (state.paddles === state.people) state.paddles = minPeople(); state.people = minPeople(); }
+  if (state.people < minPeople()) { if (state.paddles === state.people) state.paddles = minPeople(); state.people = minPeople(); }
   const fmt = n => n.toLocaleString('th-TH');
   const body = groups.flatMap((g, i) => [...(i ? [''] : []), `${g.c.en} ${pad(g.from)}:00-${pad(g.to)}:00`, `จำนวน ${g.to - g.from} ชั่วโมง`, `ค่าสนาม ${fmt(g.price)} บาท${g.free ? ' (ชั่วโมงแรกไม่เสียค่าสนาม)' : ''}`]);
   const totalHours = groups.reduce((a, g) => a + g.to - g.from, 0);
   const sum = groups.length > 1 ? ['', `รวมทั้งหมด ${totalHours} ชั่วโมง`, `ค่าสนามรวม ${fmt(total)} บาท`] : [];
   const paddleFee = state.paddles * S.paddle;
-  const extra = soft ? ['', `จำนวนคน ${state.people} คน`, `เช่าไม้ ${state.paddles} ไม้ ${fmt(paddleFee)} บาท`, `มัดจำ ${S.deposit} บาทต่อกลุ่ม (หักเป็นค่าเช่าไม้)`] : [];
+  const extra = ['', `จำนวนคน ${state.people} คน`, `เช่าไม้ ${state.paddles} ไม้ ${fmt(paddleFee)} บาท`, ...(soft ? [`มัดจำ ${S.deposit} บาทต่อกลุ่ม (หักเป็นค่าเช่าไม้)`] : [])];
   const msg = [`สวัสดี PLAYROOM ขอจองสนาม${soft ? ' (Soft Opening)' : ''}`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...body, ...sum, ...extra].join('\n');
   const lines = groups.map(g => `${g.c.en} ${pad(g.from)}:00-${pad(g.to)}:00`).join('<br>');
-  const steps = soft ? `<div class="steps">${stepper('people', 'จำนวนคน', state.people, minPeople(), 20)}${stepper('paddles', 'เช่าไม้', state.paddles, 0, state.people)}</div>` : '';
-  const head = soft ? `ค่าสนาม ${total ? '฿' + fmt(total) : 'FREE'} · ค่าไม้ ฿${fmt(paddleFee)}` : `฿${fmt(total)}`;
+  const steps = `<div class="steps">${stepper('people', 'จำนวนคน', state.people, minPeople(), 20)}${stepper('paddles', 'เช่าไม้', state.paddles, 0, state.people)}</div>`;
+  const head = `ค่าสนาม ${soft && !total ? 'FREE' : '฿' + fmt(total)} · ค่าไม้ ฿${fmt(paddleFee)}`;
   $('#bar').innerHTML = `${steps}<div class="sum"><b>${head}</b><br>${lines}</div><a class="btn go" href="https://line.me/R/oaMessage/${lineEnc}/?${encodeURIComponent(msg)}">ส่งคำขอจอง</a>`;
 }
 
