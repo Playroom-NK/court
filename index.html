@@ -133,6 +133,8 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
 .pk button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pp .pn{color:#fff;display:flex;align-items:center;gap:10px;line-height:1.05;padding-bottom:4px}
 .pp .pn small{font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap}
+.pp .pc{color:#fff;font-size:16px;font-weight:600;line-height:1.3}
+.pp .pd{color:var(--steady);font-size:13px;line-height:1.3;margin-top:2px}
 .pp .pn b{white-space:nowrap;font-family:'Henderson Sans','Instrument Sans','FC Vision','Anuphan',sans-serif;font-weight:700;font-size:clamp(42px,12.6vw,62px);letter-spacing:-.02em}
 .coupon{display:flex;align-items:stretch;margin:20px 0 0;background:var(--card);color:var(--ink);text-decoration:none}
 .coupon img{flex:none;width:clamp(128px,38%,220px);height:auto;aspect-ratio:1;display:block}
@@ -185,7 +187,9 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
       <div class="sobanner pp th">
         <span class="pt">มากี่คน? ลองกดดู</span>
         <span class="pk" id="pk"></span>
-        <span class="pn"><b id="pp" aria-live="polite"></b><small>ต่อคน/ชม.<br>รวมไม้<br>หักคูปองแล้ว</small></span>
+        <span class="pn"><b id="pp" aria-live="polite"></b><small>ต่อคน/ชม.<br>ค่าสนาม</small></span>
+        <span class="pc" id="pc"></span>
+        <span class="pd">+ เช่าไม้ 50 บาท/ไม้ มีไม้เองไม่ต้องเช่า</span>
       </div>
     </div>
     <div class="sowrap" id="sowrap">
@@ -454,10 +458,13 @@ setInterval(load, CONFIG.REFRESH_MS);
 CONFIG.COURTS.forEach(c => { $(`.cpr[data-c="${c.key}"]`).innerHTML = `<span><small>Happy Hour</small><b>${c.happy}</b></span><span><small>Peak Hour</small><b>${c.peak}</b></span>`; });
 // ราคาต่อคน/ชม. = (ราคาคอร์ท - คูปองครั้งแรก + ค่าเช่าไม้คนละ 1 ไม้) / จำนวนคน
 const COUPON = 50;
-const perHead = (n, courts) => { const v = courts.flatMap(c => [c.happy, c.peak]).map(p => Math.ceil((p - COUPON + n * CONFIG.SOFT.paddle) / n)); return `${Math.min(...v)}-${Math.max(...v)}`; };
+// ราคาต่อคน/ชม. = ค่าสนาม (หักคูปองถ้า off > 0) / จำนวนคน ไม่รวมค่าเช่าไม้
+const perHead = (n, courts, off = 0) => { const v = courts.flatMap(c => [c.happy, c.peak]).map(p => Math.ceil((p - off) / n)); return `${Math.min(...v)}-${Math.max(...v)}`; };
 const showHead = n => {
   $('#pk').innerHTML = [2, 4, 6].map(k => `<button type="button" data-n="${k}" aria-pressed="${k === n}">${k} คน</button>`).join('');
-  $('#pp').textContent = `฿${perHead(n, CONFIG.COURTS.filter(c => n >= CONFIG.SOFT.minPeople[c.key] && !(c.key === 'flow' && n > 4)))}`;
+  const ok = CONFIG.COURTS.filter(c => n >= CONFIG.SOFT.minPeople[c.key] && !(c.key === 'flow' && n > 4));
+  $('#pp').textContent = `฿${perHead(n, ok)}`;
+  $('#pc').textContent = `ใช้คูปอง LINE เหลือ ฿${perHead(n, ok, COUPON)}`;
 };
 $('#pk').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const n = +b.dataset.n; showHead(n); $(`#pk [data-n="${n}"]`).focus(); });
 showHead(4);
