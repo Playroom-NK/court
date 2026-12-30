@@ -278,7 +278,7 @@ const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new S
 const hours = Array.from({ length: CONFIG.CLOSE - CONFIG.OPEN }, (_, i) => CONFIG.OPEN + i);
 
 const isSoft = day => day.key >= CONFIG.SOFT.from && day.key <= CONFIG.SOFT.to;
-const softLive = () => state.days[0].key <= CONFIG.SOFT.to; // หลังวันที่ 26 ป้ายและข้อความ Soft Opening หายเอง
+const softLive = () => false; // จบ Soft Opening แล้ว: แสดงการ์ดราคาแทนป้าย (รอบที่เหลือของ 30 ธ.ค. ยังคิดราคา Soft Opening)
 const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
 const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
 const isPast = (day, h) => { if (!day.today) return false; const n = bkkNow(); return h <= n.h; };
@@ -291,7 +291,7 @@ function renderDays() {
   $('#days').innerHTML = state.days.map(d => `
     <button class="day th" type="button" data-i="${d.i}" aria-pressed="${d.i === state.dayIdx}">
       <small>${d.today ? 'วันนี้' : TH_D[d.dow]}</small><b>${d.d}</b><small>${TH_M[d.m]}</small>
-      <span class="free">${isClosed(d) ? 'ปิด' : 'ว่าง ' + freeCount(d)}</span>${isSoft(d) ? '<i class="sdot" aria-label="Soft Opening"></i>' : ''}
+      <span class="free">${isClosed(d) ? 'ปิด' : 'ว่าง ' + freeCount(d)}</span>
     </button>`).join('');
 }
 
@@ -400,7 +400,7 @@ function demoData() {
 // ถ้าวันแรกปิดหรือเต็มแล้ว ให้เปิดมาที่วันแรกที่ยังว่าง (จนกว่าลูกค้าจะเลือกวันเอง)
 function pickDay() {
   if (state.picked || state.sel.size) return;
-  const i = state.days.findIndex(d => freeCount(d) > 0);
+  const i = state.days.findIndex(d => !isSoft(d) && freeCount(d) > 0);
   if (i > 0) state.dayIdx = i;
 }
 
