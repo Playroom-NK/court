@@ -219,7 +219,7 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
 
   <div class="bar"><div class="barin th" id="bar"></div></div>
 
-  <section class="info th">
+  <section class="info th" id="info">
     <h3>Good to know</h3>
     <div class="courts">
       <div class="ccard flow"><span class="tag2">Smaller</span><b>Flow Court</b><small>สนามฟ้า</small><p>เล่นชิลๆ ไม่ต้องวิ่งเยอะ<br><b class="who">2-4 คน</b></p><div class="cpr" data-c="flow"></div></div>
@@ -257,7 +257,7 @@ const CONFIG = {
   DAYS: 14, HAPPY_END: 17,
   REFRESH_MS: 60000,
   START: '2026-12-25', // วันแรกที่เปิดสนาม ก่อนวันนี้จะเริ่มโชว์ตั้งแต่วันนี้
-  SOFT: { from: '2026-12-25', to: '2027-01-03', paddle: 50, deposit: 100, minPeople: { sunset: 4, flow: 2 } }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
+  SOFT: { from: '2026-12-25', to: '2027-01-03', until: '2027-01-03T21:00:00+07:00', paddle: 50, deposit: 100, minPeople: { sunset: 4, flow: 2 } }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
   COURTS: [
     { key: 'flow',   en: 'Flow Court',   th: 'สนามฟ้า', color: 'var(--blue)',   happy: 240, peak: 300 },
     { key: 'sunset', en: 'Sunset Court', th: 'สนามส้ม', color: 'var(--orange)', happy: 280, peak: 340 }
@@ -288,7 +288,7 @@ const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new S
 const hours = Array.from({ length: CONFIG.CLOSE - CONFIG.OPEN }, (_, i) => CONFIG.OPEN + i);
 
 const isSoft = day => day.key >= CONFIG.SOFT.from && day.key <= CONFIG.SOFT.to;
-const softLive = () => state.days[0].key <= CONFIG.SOFT.to; // ป้าย Soft Opening โชว์ถึงวัน SOFT.to แล้วหายเอง
+const softLive = () => state.days[0].key <= CONFIG.SOFT.to && Date.now() < Date.parse(CONFIG.SOFT.until); // ป้าย Soft Opening โชว์ถึงวัน SOFT.to แล้วหายเอง
 const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
 const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
 const isPast = (day, h) => { if (!day.today) return false; const n = bkkNow(); return h <= n.h; };
@@ -400,7 +400,10 @@ function render() {
   const sl = softLive();
   $('#sowrap').hidden = !sl; $('#soli').hidden = !sl; $('#pwrap').hidden = false;
   $('#pwrap').classList.toggle('withsoft', sl); $('#pnote').hidden = !sl;
-  if (sl && $('#sowrap').nextElementSibling !== $('#pwrap')) $('#pwrap').before($('#sowrap'));
+  // Soft Opening: Soft Opening > มากี่คน > คูปอง | หลัง 3 ม.ค. 21:00: คูปอง > มากี่คน > Good to know > ตารางคอร์ท
+  const cp = $('.coupon'), pw = $('#pwrap'), sw = $('#sowrap'), inf = $('#info'), ct = $('#court');
+  if (sl) { pw.before(sw); pw.after(cp); if (inf.previousElementSibling !== $('.bar')) $('.bar').after(inf); }
+  else { pw.before(cp); ct.before(inf); }
   renderDays(); renderBoard(); renderBar(); renderStatus(); }
 
 function demoData() {
@@ -461,6 +464,7 @@ $('#bar').addEventListener('click', e => {
 $('#refresh').addEventListener('click', load);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(load, CONFIG.REFRESH_MS);
+{ const ms = Date.parse(CONFIG.SOFT.until) - Date.now(); if (ms > 0 && ms < 864e5) setTimeout(render, ms + 1000); }
 
 CONFIG.COURTS.forEach(c => { $(`.cpr[data-c="${c.key}"]`).innerHTML = `<span><small>Happy Hour</small><b>${c.happy}</b></span><span><small>Peak Hour</small><b>${c.peak}</b></span>`; });
 // ราคาต่อคน/ชม. = (ราคาคอร์ท - คูปองครั้งแรก + ค่าเช่าไม้คนละ 1 ไม้) / จำนวนคน
