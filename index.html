@@ -126,6 +126,8 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
 .ht .hl{text-transform:uppercase;color:var(--orange)}
 .hi{margin:6px 0 0;font-size:16px;line-height:1.5}
 .pwrap{margin-top:46px}
+.pwrap.withsoft{margin-top:22px}.pwrap.withsoft .paddle{display:none}
+.pnote{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--steady);color:#fff;font-size:12px;vertical-align:2px}
 .pp .pt{color:#fff;font-size:16px;font-weight:600;line-height:1.3}
 .pk{display:flex;gap:8px;margin:8px 0 12px}
 .pk button{min-width:52px;min-height:44px;padding:0 12px;border:1.5px solid var(--steady);border-radius:999px;background:transparent;color:var(--steady);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
@@ -185,7 +187,7 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
       <div class="sobg" aria-hidden="true"></div>
       <img class="paddle" src="paddle.png" width="86" height="126" alt="" aria-hidden="true">
       <div class="sobanner pp th">
-        <span class="pt">มากี่คน? ลองกดดู</span>
+        <span class="pt">มากี่คน? ลองกดดู <small class="pnote" id="pnote" hidden>ราคาปกติ</small></span>
         <span class="pk" id="pk"></span>
         <span class="pn"><b id="pp" aria-live="polite"></b><small>ต่อคน/ชม.<br>ค่าสนาม</small></span>
         <span class="pc" id="pc"></span>
@@ -197,7 +199,7 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
     <img class="paddle" src="paddle.png" width="86" height="126" alt="" aria-hidden="true">
     <div class="sobanner">
       <span class="sb1">Soft Opening</span>
-      <span class="sb2">25-30 Dec</span>
+      <span class="sb2">25 Dec - 3 Jan</span>
       <span class="sb3 th"><span class="sb5">ชั่วโมงแรกไม่เสียค่าสนาม จ่ายแค่ค่าไม้ ๆ ละ 50 บาท</span><span class="sb4">Sunset Court มา 4 คนขึ้นไป · Flow Court มา 2 คนขึ้นไป</span></span>
     </div>
     </div>
@@ -230,7 +232,7 @@ footer .tag{margin:0 !important;font-family:'Fraunces',serif;font-style:italic;f
       <div><dt>เช่าไม้</dt><dd>50 บาทต่อไม้ มีลูกให้ ไม่คิดเพิ่ม</dd></div>
       <div><dt>จอง</dt><dd>ใครโอนก่อน ได้ก่อน</dd></div>
       <div><dt>คูปอง</dt><dd>ใช้ได้กับค่าคอร์ทเท่านั้น 1 คูปอง ต่อ 1 การจอง</dd></div>
-      <div id="soli"><dt>Soft Opening</dt><dd>25-30 ธ.ค. ชั่วโมงแรกไม่เสียค่าคอร์ท มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</dd></div>
+      <div id="soli"><dt>Soft Opening</dt><dd>25 ธ.ค. - 3 ม.ค. ชั่วโมงแรกไม่เสียค่าคอร์ท ชั่วโมงต่อไปใช้คูปองลดค่าคอร์ท 50 บาทได้ มัดจำ 100 บาทต่อกลุ่ม หักเป็นค่าเช่าไม้</dd></div>
     </dl>
   </section>
 
@@ -255,7 +257,7 @@ const CONFIG = {
   DAYS: 14, HAPPY_END: 17,
   REFRESH_MS: 60000,
   START: '2026-12-25', // วันแรกที่เปิดสนาม ก่อนวันนี้จะเริ่มโชว์ตั้งแต่วันนี้
-  SOFT: { from: '2026-12-25', to: '2026-12-30', paddle: 50, deposit: 100, minPeople: { sunset: 4, flow: 2 } }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
+  SOFT: { from: '2026-12-25', to: '2027-01-03', paddle: 50, deposit: 100, minPeople: { sunset: 4, flow: 2 } }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
   COURTS: [
     { key: 'flow',   en: 'Flow Court',   th: 'สนามฟ้า', color: 'var(--blue)',   happy: 240, peak: 300 },
     { key: 'sunset', en: 'Sunset Court', th: 'สนามส้ม', color: 'var(--orange)', happy: 280, peak: 340 }
@@ -286,7 +288,7 @@ const state = { days: buildDays(), dayIdx: 0, booked: new Set(), holidays: new S
 const hours = Array.from({ length: CONFIG.CLOSE - CONFIG.OPEN }, (_, i) => CONFIG.OPEN + i);
 
 const isSoft = day => day.key >= CONFIG.SOFT.from && day.key <= CONFIG.SOFT.to;
-const softLive = () => false; // จบ Soft Opening แล้ว: แสดงการ์ดราคาแทนป้าย (รอบที่เหลือของ 30 ธ.ค. ยังคิดราคา Soft Opening)
+const softLive = () => state.days[0].key <= CONFIG.SOFT.to; // ป้าย Soft Opening โชว์ถึงวัน SOFT.to แล้วหายเอง
 const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
 const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
 const isPast = (day, h) => { if (!day.today) return false; const n = bkkNow(); return h <= n.h; };
@@ -298,7 +300,7 @@ const freeCount = day => CONFIG.COURTS.reduce((a, c) => a + hoursOf(day).filter(
 function renderDays() {
   $('#days').innerHTML = state.days.map(d => `
     <button class="day th" type="button" data-i="${d.i}" aria-pressed="${d.i === state.dayIdx}">
-      <small>${d.today ? 'วันนี้' : TH_D[d.dow]}</small><b>${d.d}</b><small>${TH_M[d.m]}</small>
+      ${isSoft(d) && !isClosed(d) ? '<span class="sdot" aria-label="Soft Opening"></span>' : ''}<small>${d.today ? 'วันนี้' : TH_D[d.dow]}</small><b>${d.d}</b><small>${TH_M[d.m]}</small>
       <span class="free">${isClosed(d) ? 'ปิด' : 'ว่าง ' + freeCount(d)}</span>
     </button>`).join('');
 }
@@ -394,7 +396,12 @@ function renderStatus() {
   $('#status').textContent = state.demo ? 'ตัวอย่างการแสดงผล' : state.err ? 'อัปเดตไม่สำเร็จ ลองรีเฟรชอีกครั้ง' : state.updated ? `อัปเดตล่าสุด ${pad(state.updated.getHours())}:${pad(state.updated.getMinutes())} น.` : 'กำลังโหลด';
 }
 
-function render() { $('#sowrap').hidden = !softLive(); $('#soli').hidden = !softLive(); $('#pwrap').hidden = softLive(); renderDays(); renderBoard(); renderBar(); renderStatus(); }
+function render() {
+  const sl = softLive();
+  $('#sowrap').hidden = !sl; $('#soli').hidden = !sl; $('#pwrap').hidden = false;
+  $('#pwrap').classList.toggle('withsoft', sl); $('#pnote').hidden = !sl;
+  if (sl && $('#sowrap').nextElementSibling !== $('#pwrap')) $('#pwrap').before($('#sowrap'));
+  renderDays(); renderBoard(); renderBar(); renderStatus(); }
 
 function demoData() {
   const hash = s => { let x = 7; for (const ch of s) x = (x * 31 + ch.charCodeAt(0)) % 9973; return x; };
@@ -408,7 +415,7 @@ function demoData() {
 // ถ้าวันแรกปิดหรือเต็มแล้ว ให้เปิดมาที่วันแรกที่ยังว่าง (จนกว่าลูกค้าจะเลือกวันเอง)
 function pickDay() {
   if (state.picked || state.sel.size) return;
-  const i = state.days.findIndex(d => !isSoft(d) && freeCount(d) > 0);
+  const i = state.days.findIndex(d => freeCount(d) > 0);
   if (i > 0) state.dayIdx = i;
 }
 
