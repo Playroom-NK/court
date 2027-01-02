@@ -305,6 +305,7 @@ const CONFIG = {
   CLOSED_DAYS: ['2026-12-31'], // วันที่ปิดร้าน (YYYY-MM-DD)
   OPEN: 11, OPEN_WEEKDAY: 13, CLOSE: 21, // วันหยุด/ส.-อา. เปิด 11:00, จ.-ศ. เปิด 13:00
   DAYS: 14, HAPPY_END: 17,
+  NOW_MIN: 30, // รอบที่เพิ่งเริ่มยังกดจองได้อีกกี่นาที (ไม่ใช้กับรอบสุดท้ายของวัน)
   REFRESH_MS: 60000,
   START: '2026-12-25', // วันแรกที่เปิดสนาม ก่อนวันนี้จะเริ่มโชว์ตั้งแต่วันนี้
   SOFT: { from: '2026-12-25', to: '2027-01-03', until: '2027-01-03T21:00:00+07:00', paddle: 50, deposit: 100, minPeople: { sunset: 4, flow: 2 } }, // Soft Opening: ชั่วโมงแรกไม่เสียค่าสนาม
@@ -341,7 +342,9 @@ const isSoft = day => day.key >= CONFIG.SOFT.from && day.key <= CONFIG.SOFT.to;
 const softLive = () => state.days[0].key <= CONFIG.SOFT.to && Date.now() < Date.parse(CONFIG.SOFT.until); // ป้าย Soft Opening โชว์ถึงวัน SOFT.to แล้วหายเอง
 const isAllPeak = day => day.dow === 0 || day.dow === 6 || state.holidays.has(day.key);
 const priceOf = (court, day, h) => (isAllPeak(day) || h >= CONFIG.HAPPY_END) ? court.peak : court.happy;
-const isPast = (day, h) => { if (!day.today) return false; const n = bkkNow(); return h <= n.h; };
+// รอบที่เพิ่งเริ่มไม่เกิน NOW_MIN นาที: ยังจองได้ ขึ้นว่า มาได้เลย
+const isNow = (day, h) => { if (!day.today) return false; const n = bkkNow(); return h === n.h && n.mi < CONFIG.NOW_MIN && h < CONFIG.CLOSE - 1; };
+const isPast = (day, h) => { if (!day.today) return false; const n = bkkNow(); return h < n.h || (h === n.h && !isNow(day, h)); };
 const isFull = (day, c, h) => state.booked.has(`${day.key}|${c}|${h}`);
 const isClosed = day => CONFIG.CLOSED_DAYS.includes(day.key);
 const hoursOf = day => isClosed(day) ? [] : hours.filter(h => h >= (isAllPeak(day) ? CONFIG.OPEN : CONFIG.OPEN_WEEKDAY));
@@ -376,7 +379,7 @@ function renderBoard() {
     if (isFull(day, c.key, h)) return `<button class="cell ${c.key} full" disabled aria-label="${c.en} ${pad(h)}:00 เต็ม"><span class="s">เต็ม</span></button>`;
     const on = state.sel.has(id);
     const fr = label(c, h, on);
-    return `<button class="cell ${c.key}${on ? ' sel' : ''}${fr ? ' free' : ''}" type="button" data-id="${id}" aria-pressed="${on}" aria-label="${c.en} ${pad(h)}:00 ${fr ? 'ฟรี' : priceOf(c, day, h) + ' บาท'}"><span class="p">${fr || '฿' + priceOf(c, day, h)}</span><span class="s">${on ? 'เลือกแล้ว' : 'ว่าง'}</span></button>`;
+    return `<button class="cell ${c.key}${on ? ' sel' : ''}${fr ? ' free' : ''}" type="button" data-id="${id}" aria-pressed="${on}" aria-label="${c.en} ${pad(h)}:00 ${fr ? 'ฟรี' : priceOf(c, day, h) + ' บาท'}"><span class="p">${fr || '฿' + priceOf(c, day, h)}</span><span class="s">${on ? 'เลือกแล้ว' : isNow(day, h) ? 'มาได้เลย' : 'ว่าง'}</span></button>`;
   }).join('')).join('');
   $('#board').innerHTML = isClosed(day) ? '<p class="closed th">ร้านปิด 1 วัน แล้วพบกันวันถัดไปนะ</p>' : head + rows;
 }
@@ -431,7 +434,7 @@ function renderBar() {
   const sum = groups.length > 1 ? ['', `รวมทั้งหมด ${totalHours} ชั่วโมง`, `ค่าสนามรวม ${fmt(total)} บาท`] : [];
   const paddleFee = state.paddles * S.paddle;
   const extra = ['', `จำนวนคน ${state.people} คน`, `เช่าไม้ ${state.paddles} ไม้ ${fmt(paddleFee)} บาท`, ...(soft ? [`มัดจำ ${S.deposit} บาทต่อกลุ่ม (หักเป็นค่าเช่าไม้)`] : [])];
-  const msg = [`สวัสดี PLAYROOM ขอจองสนาม${soft ? ' (Soft Opening)' : ''}`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...body, ...sum, ...extra].join('\n');
+  const msg = [`สวัสดี PLAYROOM ขอจองสนาม${soft ? ' (Soft Opening)' : ''}`, `วัน${TH_DL[day.dow]}ที่ ${day.d} ${TH_M[day.m]} ${day.y + 543}`, ...(groups.some(g => isNow(day, g.from)) ? ['มาเล่นตอนนี้เลย'] : []), ...body, ...sum, ...extra].join('\n');
   const lines = groups.map(g => `${g.c.en} ${pad(g.from)}:00-${pad(g.to)}:00`).join('<br>');
   const steps = `<div class="steps">${stepper('people', 'จำนวนคน', state.people, minPeople(), 20)}${stepper('paddles', 'เช่าไม้', state.paddles, 0, state.people)}</div>`;
   const head = `ค่าสนาม ${soft && !total ? 'FREE' : '฿' + fmt(total)} · ค่าไม้ ฿${fmt(paddleFee)}`;
@@ -484,7 +487,7 @@ async function load() {
     state.updated = new Date();
     state.err = false;
     const day = state.days[state.dayIdx];
-    [...state.sel].forEach(id => { const [c, h] = id.split('|'); if (isFull(day, c, +h)) state.sel.delete(id); });
+    [...state.sel].forEach(id => { const [c, h] = id.split('|'); if (isFull(day, c, +h) || isPast(day, +h)) state.sel.delete(id); });
   } catch (e) { state.err = true; }
   pickDay();
   render();
